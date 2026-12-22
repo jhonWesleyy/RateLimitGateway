@@ -201,6 +201,7 @@ depois da resposta.
 │   │   ├── public-app.ts           # Fastify público: hooks + health + proxy catch-all
 │   │   └── internal-app.ts         # Fastify interno: /metrics + /admin/keys
 │   ├── config/
+│   │   ├── config-error.ts         # erro de inicialização que cita o campo, nunca o valor
 │   │   ├── env.ts                  # schema Zod do env (falha rápido, sem mostrar segredos)
 │   │   └── policies.ts             # schema Zod do JSON de políticas + validação cruzada
 │   ├── domain/                     # regras puras, sem I/O
@@ -987,7 +988,7 @@ Critério comum a todos os marcos:
 | # | Marco | Entregas | Critério de pronto específico | Status |
 |---|---|---|---|---|
 | **M0** | Documentação base | `plan.md`/`plan.pt-BR.md`, `threat-model` (2 idiomas), ADRs 0001–0008 (2 idiomas), `.gitignore`, `LICENSE`, `SECURITY.md` | Arquivos no `main`; rascunho removido | ✅ Concluído |
-| **M1** | Fundação | `package.json` + lockfile, tsconfig estrito, ESLint (com regra de camadas) e Prettier, Vitest, `env.ts`, `policies.ts`, `logger.ts`, `errors.ts`, `public-app` com `/_gateway/health/live`, `check-docs.mjs`, CI + CodeQL + Dependabot | CI verde no GitHub; o teste de config prova que segredos não aparecem em erros; erros do Fastify e do parser no formato padrão | Pendente |
+| **M1** | Fundação | `package.json` + lockfile, tsconfig estrito, ESLint (com regra de camadas) e Prettier, Vitest, `env.ts`, `policies.ts`, `logger.ts`, `errors.ts`, `public-app` com `/_gateway/health/live`, `check-docs.mjs`, CI + CodeQL + Dependabot | CI verde no GitHub; o teste de config prova que segredos não aparecem em erros; erros do Fastify e do parser no formato padrão | ✅ Concluído |
 | **M2a** | Rate limiting: base e token bucket | `ports.ts`, `rate-limit.lua` (token bucket), `rate-limit-store.ts`, helpers do Testcontainers, regras da ACL | Integração do token bucket com o usuário restrito; teste de ACL verde; concorrência exata em 100/1.000; controle ingênuo com barreira falhando | Pendente |
 | **M2b** | Rate limiting: sliding window e políticas juntas | Sliding window e duas fases no `rate-limit.lua`, modelo de referência | Integração do sliding window e das duas fases; propriedade modelo vs Lua (≥ 1.000 sequências) nos dois algoritmos; concorrência exata em 100/1.000 | Pendente |
 | **M3** | API keys e admin | `api-key.ts`, `key-store.ts`, `key-cache.ts`, `internal-app` com `/admin/keys`, log de auditoria | Unitários + propriedade de chave; CRUD e paginação integrados; chave de outro ambiente rejeitada; a chave aparece só no 201; teste de enumeração idêntica | Pendente |

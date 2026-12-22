@@ -138,3 +138,4 @@ depth**: a Redis dump alone is not enough to validate any key
 |---|---|---|
 | 2026-11-22 | M0 | Initial version, from the approved plan v2, including clarifications C1 (protocol upgrade) and C2 (case-insensitive reserved prefix) |
 | 2026-12-22 | v2.1 | Per-IP guard removed (S1, S2, D3; ADR 0009); new D7 (Redis memory); encoded paths (T3, T6); error allowlist (I1); early rejection closes the connection (D1); ACL verified from M2a (E2); sliding window worst case documented |
+| 2026-12-22 | M1 | Controls I3 (standard errors, except the 502/504 mapping, due in M4), I4 and E3 implemented; I1 partially (redaction and serializers; the log scan of the whole suite comes in M6) |
