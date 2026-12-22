@@ -1,8 +1,9 @@
 # Estado atual do projeto
 
-- Plano aprovado em 2026-11-22. A fonte da verdade é `docs/plan.md` (inglês); a tradução
-  fica em `docs/plan.pt-BR.md`.
-- M0 (documentação base) concluído. Próximo marco: M1 (fundação).
+- Plano v2 aprovado em 2026-11-22; emenda v2.1 aprovada em 2026-12-22. A fonte da verdade é
+  `docs/plan.md` (inglês); a tradução fica em `docs/plan.pt-BR.md`.
+- M0 (documentação base) concluído. Próximo marco: M1 (fundação), que só começa com o "ok" do
+  autor.
 - Commits usam o e-mail noreply do GitHub (`86580395+jhonWesleyy@users.noreply.github.com`);
   nunca use outro e-mail de autor.
 

@@ -20,11 +20,12 @@ The full context lives in the [implementation plan](../plan.md) and the
 | 0006 | [`@fastify/reply-from` as the proxy layer](0006-fastify-reply-from-proxy.md) | Accepted | [pt-BR](0006-fastify-reply-from-proxy.pt-BR.md) |
 | 0007 | [Rate-limit response headers format](0007-rate-limit-headers-format.md) | Accepted | [pt-BR](0007-rate-limit-headers-format.pt-BR.md) |
 | 0008 | [API key format and peppered HMAC storage](0008-api-key-format-and-hmac-pepper.md) | Accepted | [pt-BR](0008-api-key-format-and-hmac-pepper.pt-BR.md) |
+| 0009 | [No per-IP guard on authentication failures](0009-auth-failure-guard.md) | Accepted | [pt-BR](0009-auth-failure-guard.pt-BR.md) |
 
 ## How to propose a new ADR
 
 1. Pick the next free number (`NNNN`, zero-padded) and a short kebab-case English name,
-   e.g. `0009-redis-cluster-support.md`.
+   e.g. `0010-redis-cluster-support.md`.
 2. Write the English file with the same sections as the existing ADRs: Title, Status,
    Date, Context, Decision, Alternatives considered, Consequences (positive and negative).
    Keep it to about one page.
@@ -35,5 +36,6 @@ The full context lives in the [implementation plan](../plan.md) and the
 5. When accepted, change the status to **Accepted** in both files, add the ADR to the index
    above, and record the change in both versions of the plan (`docs/plan.md` and
    `docs/plan.pt-BR.md`).
-6. To reverse a decision, do not edit the old ADR: write a new one and mark the old one as
+6. To correct or complete an ADR without changing its decision, edit it and add an
+   **Amended** line with the date. To reverse a decision, do not edit the old ADR: write a new one and mark the old one as
    **Superseded by ADR NNNN**.

@@ -4,6 +4,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-22
+- **Amended:** 2026-12-22 (plan v2.1): brute-force guard removed by [ADR 0009](0009-auth-failure-guard.md).
 
 ## Context
 Both authentication and rate limiting depend on Redis. The specification requires a
@@ -21,7 +22,7 @@ gateway into an open proxy.
 - **Rate limit:** `REDIS_FAILURE_MODE=open` (default) lets requests through without
   `RateLimit-*` headers; `closed` responds 503. Both increment metrics and log a `warn`
   (at most one per second).
-- **Brute-force guard:** skipped while Redis is down, and the skip is logged.
+- **Brute-force guard:** removed by [ADR 0009](0009-auth-failure-guard.md).
 
 ## Alternatives considered
 - **Fail-closed only:** safest for limits, but a Redis blip takes the tax API offline.

@@ -4,6 +4,8 @@
 
 - **Status:** Aceito
 - **Data:** 2026-11-22
+- **Emendado:** 2026-12-22 (plano v2.1): guarda de força bruta removida pelo
+  [ADR 0009](0009-auth-failure-guard.pt-BR.md).
 
 ## Contexto
 A autenticação e o rate limit dependem do Redis. A especificação pede um comportamento
@@ -22,7 +24,7 @@ transformaria o gateway num proxy aberto.
 - **Rate limit:** `REDIS_FAILURE_MODE=open` (padrão) deixa passar sem headers
   `RateLimit-*`; `closed` responde 503. Nos dois casos, as métricas incrementam e há log
   `warn` (no máximo um por segundo).
-- **Guarda de força bruta:** ignorada enquanto o Redis está fora, e isso fica em log.
+- **Guarda de força bruta:** removida pelo [ADR 0009](0009-auth-failure-guard.pt-BR.md).
 
 ## Alternativas consideradas
 - **Só fail-closed:** o mais seguro para os limites, mas qualquer oscilação do Redis tira a
