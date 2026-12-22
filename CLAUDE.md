@@ -2,8 +2,8 @@
 
 - Plano v2 aprovado em 2026-11-22; emenda v2.1 aprovada em 2026-12-22. A fonte da verdade é
   `docs/plan.md` (inglês); a tradução fica em `docs/plan.pt-BR.md`.
-- M0 (documentação base) e M1 (fundação) concluídos. Próximo marco: M2a (base do rate limiting e
-  token bucket), que só começa com o "ok" do autor.
+- M0 (documentação base), M1 (fundação) e M2a (base do rate limiting e token bucket) concluídos.
+  Próximo marco: M2b (sliding window e políticas juntas), que só começa com o "ok" do autor.
 - Cada marco vai numa branch própria, com PR para o `main` e CI verde. O merge é do autor.
 - Commits usam o e-mail noreply do GitHub (`86580395+jhonWesleyy@users.noreply.github.com`);
   nunca use outro e-mail de autor.
