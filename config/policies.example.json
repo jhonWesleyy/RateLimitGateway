@@ -1,0 +1,17 @@
+{
+  "plans": {
+    "free": { "algorithm": "token_bucket", "capacity": 20, "refillPerSecond": 1 },
+    "pro": { "algorithm": "sliding_window", "limit": 1000, "windowSeconds": 60 }
+  },
+  "routes": [
+    {
+      "id": "calculate",
+      "method": "POST",
+      "pathPrefix": "/v1/calculate",
+      "plans": ["free"],
+      "algorithm": "sliding_window",
+      "limit": 30,
+      "windowSeconds": 60
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Markdown is wrapped by hand to keep both language versions easy to compare.
+*.md
+package-lock.json
+coverage/
+dist/

@@ -200,6 +200,7 @@ early response to a request with a pending body (`Content-Length` > 0 or
 │   │   ├── public-app.ts           # public Fastify: hooks + health + catch-all proxy
 │   │   └── internal-app.ts         # internal Fastify: /metrics + /admin/keys
 │   ├── config/
+│   │   ├── config-error.ts         # startup error that names the field, never the value
 │   │   ├── env.ts                  # Zod env schema (fails fast, never shows secrets)
 │   │   └── policies.ts             # Zod schema for the policies JSON + cross-validation
 │   ├── domain/                     # pure rules, no I/O
@@ -981,7 +982,7 @@ Criteria common to all milestones:
 | # | Milestone | Deliverables | Specific definition of done | Status |
 |---|---|---|---|---|
 | **M0** | Base documentation | `plan.md`/`plan.pt-BR.md`, `threat-model` (2 languages), ADRs 0001–0008 (2 languages), `.gitignore`, `LICENSE`, `SECURITY.md` | Files on `main`; draft removed | ✅ Done |
-| **M1** | Foundation | `package.json` + lockfile, strict tsconfig, ESLint (with layer rule) and Prettier, Vitest, `env.ts`, `policies.ts`, `logger.ts`, `errors.ts`, `public-app` with `/_gateway/health/live`, `check-docs.mjs`, CI + CodeQL + Dependabot | CI green on GitHub; the config test proves secrets do not appear in errors; Fastify and parser errors use the standard format | Pending |
+| **M1** | Foundation | `package.json` + lockfile, strict tsconfig, ESLint (with layer rule) and Prettier, Vitest, `env.ts`, `policies.ts`, `logger.ts`, `errors.ts`, `public-app` with `/_gateway/health/live`, `check-docs.mjs`, CI + CodeQL + Dependabot | CI green on GitHub; the config test proves secrets do not appear in errors; Fastify and parser errors use the standard format | ✅ Done |
 | **M2a** | Rate limiting: base and token bucket | `ports.ts`, `rate-limit.lua` (token bucket), `rate-limit-store.ts`, Testcontainers helpers, ACL rules | Token bucket integration with the restricted user; ACL test green; exact concurrency at 100/1,000; naive control with a barrier failing | Pending |
 | **M2b** | Rate limiting: sliding window and policies together | Sliding window and two phases in `rate-limit.lua`, reference model | Sliding window and two-phase integration; model vs Lua property (≥ 1,000 sequences) for both algorithms; exact concurrency at 100/1,000 | Pending |
 | **M3** | API keys and admin | `api-key.ts`, `key-store.ts`, `key-cache.ts`, `internal-app` with `/admin/keys`, audit log | Key unit + property tests; integrated CRUD and pagination; key of another environment rejected; the key appears only in the 201; identical-enumeration test | Pending |

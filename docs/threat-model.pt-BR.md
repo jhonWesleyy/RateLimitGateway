@@ -137,3 +137,4 @@ profundidade**: um dump só do Redis não basta para validar nenhuma chave
 |---|---|---|
 | 2026-11-22 | M0 | Versão inicial, a partir do plano v2 aprovado, incluindo os esclarecimentos C1 (upgrade de protocolo) e C2 (prefixo reservado sem diferenciar maiúsculas) |
 | 2026-12-22 | v2.1 | Guarda por IP removida (S1, S2, D3; ADR 0009); novo D7 (memória do Redis); paths codificados (T3, T6); allowlist de erros (I1); a rejeição antecipada fecha a conexão (D1); ACL verificada desde o M2a (E2); pior caso do sliding window documentado |
+| 2026-12-22 | M1 | Controles I3 (erros no formato padrão, exceto o mapeamento 502/504, previsto para o M4), I4 e E3 implementados; I1 em parte (redact e serializers; a varredura de logs da suíte inteira vem no M6) |
