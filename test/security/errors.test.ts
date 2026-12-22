@@ -147,11 +147,62 @@ describe('errors raised before a request exists', () => {
     expectStandardError(response.body, 'request_timeout');
   });
 
+  test('a request without the Host header', async () => {
+    const { app } = createApp();
+    const raw = await sendRaw(await listen(app), 'GET /_gateway/health/live HTTP/1.1\r\n\r\n');
+    const response = parseResponse(raw);
+    expect(response.status).toBe(400);
+    expectStandardError(response.body, 'bad_request');
+    expect(response.headers).toContain('connection: close');
+  });
+
+  test('HTTP/1.0 does not require the Host header', async () => {
+    const { app } = createApp();
+    const raw = await sendRaw(await listen(app), 'GET /_gateway/health/live HTTP/1.0\r\n\r\n');
+    expect(parseResponse(raw).status).toBe(200);
+  });
+
   test('a connection reset is ignored', async () => {
     const { app, logs } = createApp();
     await listen(app);
     const reset = Object.assign(new Error('read ECONNRESET'), { code: 'ECONNRESET' });
     app.server.emit('clientError', reset, { destroyed: true, writable: false });
     expect(logs.text()).not.toContain('ECONNRESET');
+  });
+});
+
+describe('shutdown', () => {
+  test('a request on an open connection is answered normally, then the connection closes', async () => {
+    const { app } = createApp();
+    let finishFirst = (): void => undefined;
+    const pending = new Promise<void>((resolve) => (finishFirst = resolve));
+    const started = new Promise<void>((resolve) => {
+      app.get('/slow', async () => {
+        resolve();
+        await pending;
+        return 'first';
+      });
+    });
+    const client = connect(await listen(app), '127.0.0.1');
+    const received: Buffer[] = [];
+    client.on('data', (chunk: Buffer) => received.push(chunk));
+    const disconnected = once(client, 'close');
+
+    client.write('GET /slow HTTP/1.1\r\nHost: x\r\n\r\n');
+    await started;
+    const closed = app.close();
+    // The server stops listening once the shutdown has really started.
+    await expect.poll(() => app.server.listening).toBe(false);
+    const secondArrived = once(app.server, 'request');
+    client.write('GET /_gateway/health/live HTTP/1.1\r\nHost: x\r\n\r\n');
+    await secondArrived;
+    finishFirst();
+    await Promise.all([closed, disconnected]);
+
+    const raw = Buffer.concat(received).toString('utf8');
+    const second = parseResponse(raw.slice(raw.lastIndexOf('HTTP/1.1 ')));
+    expect(second.status).toBe(200);
+    expect(second.body).toEqual({ status: 'ok' });
+    expect(second.headers).toContain('connection: close');
   });
 });

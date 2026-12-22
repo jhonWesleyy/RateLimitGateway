@@ -81,6 +81,20 @@ export function handleNotFound(request: FastifyRequest, reply: FastifyReply): vo
   handleError(new AppError('not_found'), request, reply);
 }
 
+/** HTTP/1.1 requires Host (RFC 9112, section 3.2). The connection closes, as in Node. */
+export function requireHost(
+  request: FastifyRequest,
+  reply: FastifyReply,
+  done: (error?: Error) => void,
+): void {
+  if (request.raw.httpVersion === '1.1' && request.headers.host === undefined) {
+    void reply.header('connection', 'close');
+    done(new AppError('bad_request'));
+    return;
+  }
+  done();
+}
+
 /**
  * Answers errors of Node's HTTP parser (400, 408, 431). There is no request or reply yet,
  * so the response is written by hand and gets its own request id.
