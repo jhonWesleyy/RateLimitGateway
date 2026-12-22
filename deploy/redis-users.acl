@@ -1,0 +1,2 @@
+user default off
+user gateway on ~rlg:* -@all +ping +hgetall +hset +hmget +pexpire +time +eval +evalsha +zadd +zrange +multi +exec
